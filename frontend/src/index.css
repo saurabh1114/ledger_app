@@ -1,0 +1,296 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f0f2f5;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+/* ── Auth pages ── */
+.auth-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.auth-container .card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-container h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.auth-link a { color: #4f86f7; text-decoration: none; font-weight: 500; }
+.auth-link a:hover { text-decoration: underline; }
+
+/* ── Card ── */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 1.25rem;
+}
+
+/* ── Forms ── */
+form label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 0.25rem;
+  margin-top: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+form label:first-child { margin-top: 0; }
+
+input, select {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid #dde1e7;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fafafa;
+  transition: border-color 0.15s;
+  outline: none;
+}
+
+input:focus, select:focus { border-color: #4f86f7; background: #fff; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* ── Buttons ── */
+button {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  background: #4f86f7;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover { background: #3a6fd8; }
+button:disabled { background: #a8c0f3; cursor: not-allowed; }
+
+button.btn-outline {
+  background: transparent;
+  color: #4f86f7;
+  border: 1.5px solid #4f86f7;
+}
+
+button.btn-outline:hover { background: #f0f5ff; }
+
+form button { margin-top: 1rem; width: 100%; }
+.form-actions button { margin-top: 0; width: auto; flex: 1; }
+
+/* ── Container / page layout ── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 { font-size: 1.6rem; }
+
+.header-actions { display: flex; gap: 0.75rem; }
+
+/* ── Accounts grid ── */
+.accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.account-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.account-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.account-type-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: #f0f2f5;
+  padding: 0.2rem 0.55rem;
+  border-radius: 20px;
+  color: #555;
+  margin-bottom: 0.6rem;
+}
+
+.account-name {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.account-balance {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.account-hint {
+  font-size: 0.75rem;
+  color: #aaa;
+  margin-top: 0.6rem;
+}
+
+/* ── Account detail ── */
+.back-btn {
+  background: none;
+  color: #4f86f7;
+  padding: 0;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  width: auto;
+}
+
+.back-btn:hover { background: none; text-decoration: underline; }
+
+.account-summary-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.account-summary-card h2 { font-size: 1.4rem; margin-bottom: 0.35rem; }
+
+.balance-display {
+  text-align: right;
+}
+
+.balance-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #888;
+  margin-bottom: 0.2rem;
+}
+
+.balance-amount {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.txn-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr auto;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.txn-form select, .txn-form input { margin: 0; }
+.txn-form button { margin: 0; width: auto; }
+
+/* ── Table ── */
+.table-wrapper { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+
+th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #888;
+  border-bottom: 2px solid #f0f2f5;
+}
+
+td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #f5f5f5;
+  vertical-align: middle;
+}
+
+tr:last-child td { border-bottom: none; }
+
+.txn-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.txn-badge.credit { background: #e6f7f0; color: #1a8a5a; }
+.txn-badge.debit  { background: #fdecea; color: #c0392b; }
+
+.amount-credit { color: #1a8a5a; font-weight: 600; }
+.amount-debit  { color: #c0392b; font-weight: 600; }
+
+/* ── Feedback ── */
+.error   { color: #c0392b; font-size: 0.85rem; margin-bottom: 0.75rem; }
+.success { color: #1a8a5a; font-size: 0.85rem; margin-bottom: 0.75rem; }
+
+.empty-state {
+  text-align: center;
+  color: #aaa;
+  padding: 2rem 0;
+  font-size: 0.95rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .txn-form { grid-template-columns: 1fr 1fr; }
+  .txn-form button { grid-column: span 2; }
+  .account-summary-card { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .balance-display { text-align: left; }
+  .form-row { grid-template-columns: 1fr; }
+}
