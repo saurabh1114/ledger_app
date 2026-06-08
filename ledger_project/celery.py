@@ -1,7 +1,7 @@
 import os
 from celery import Celery
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'ledger_project.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'ledger_project.settings.dev')
 
 app = Celery('ledger_project')
 
