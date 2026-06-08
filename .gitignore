@@ -26,6 +26,14 @@ media/
 .env.*
 !.env.example
 
+# Docker
+*.env.local
+
+# Celery Beat schedule files
+celerybeat-schedule
+celerybeat-schedule-shm
+celerybeat-schedule-wal
+
 # Node / frontend
 frontend/node_modules/
 frontend/dist/

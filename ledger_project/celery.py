@@ -10,3 +10,5 @@ app.config_from_object('django.conf:settings', namespace='CELERY')
 
 # Auto-discovers tasks.py in every INSTALLED_APP
 app.autodiscover_tasks()
+# Also discover tasks defined in views.py
+app.autodiscover_tasks(['users'], related_name='views')

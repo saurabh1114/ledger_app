@@ -1,16 +1,18 @@
+import logging
 from rest_framework import viewsets, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.request import Request
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.decorators import api_view
 from django.db import transaction as db_transaction
 from .models import User, Account, Transaction
 from .serializers import UserSerializer, SignUpSerializer, AccountSerializer, TransactionSerializer
 from .utils import verify_password, generate_token
 from .authentication import JWTAuthentication
 from .tasks import send_transaction_alert, generate_monthly_summary
-
-
+logger = logging.getLogger(__name__)
+from celery import shared_task
 class UserViewSet(viewsets.ModelViewSet):
     queryset = User.objects.all()
     serializer_class = UserSerializer
@@ -102,3 +104,24 @@ class TransactionViewSet(viewsets.GenericViewSet,
         )
 
         return Response(TransactionSerializer(txn).data, status=status.HTTP_201_CREATED)
+
+@api_view(["POST"])
+def send_email(request:Request):
+    wait_to_send_email.delay()
+    return Response({"message": "Email will be sent shortly."}, status=status.HTTP_200_OK)
+
+@shared_task(bind=True, max_retries=3, default_retry_delay=5)
+def send_email(self):
+    try:
+        # TODO: replace with actual email sending logic
+        raise ValueError("Email service unavailable")
+    except Exception as exc:
+        logger.warning("Attempt %d failed: %s. Retrying...", self.request.retries + 1, exc)
+        if self.request.retries >= self.max_retries:
+            logger.error("All retries exhausted. Email could not be sent.")
+            return
+        raise self.retry(exc=exc)
+    
+@shared_task()
+def send_daily_report():
+    logger.info("Sending daily report to all users...")    

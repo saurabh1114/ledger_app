@@ -61,3 +61,10 @@ def generate_monthly_summary(account_id: str):
     }
     print(f"[SUMMARY] {summary}")
     return summary
+
+
+@shared_task
+def send_daily_report():
+    import logging
+    logger = logging.getLogger(__name__)
+    logger.info("Sending daily report to all users...")
